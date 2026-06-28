@@ -1,0 +1,8 @@
+user Ivan --skills=Java,Spring,Docker --exp=3
+user Maria --skills=Python,SQL --exp=1
+user Alex --skills=Java,SQL --exp=5
+job SeniorJava --company=Sber --tags=Java,Spring --exp=4
+job JuniorDev --company=Tinkoff --tags=Java,SQL --exp=1
+job DataAnalyst --company=Yandex --tags=Python,SQL --exp=2
+user Admin --skills=Java,SQL --exp=10
+job TechLead --company=Google --tags=Java,SQL --exp=8

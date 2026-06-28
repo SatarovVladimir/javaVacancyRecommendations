@@ -1,0 +1,57 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.springframework.boot' version '3.3.3'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+
+    // Базы данных: H2 для обычной работы приложения, Postgres — для интеграционных тестов
+    runtimeOnly 'com.h2database:h2'
+    implementation 'org.postgresql:postgresql:42.7.3'
+
+    // Библиотеки для тестирования (включая Testcontainers по заданию)
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.testcontainers:testcontainers:1.20.6'
+    testImplementation 'org.testcontainers:junit-jupiter:1.20.6'
+    testImplementation 'org.testcontainers:postgresql:1.20.6'
+
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// Глобальная настройка главного класса для всех плагинов (application и bootRun)
+application {
+    mainClass = 'org.example.Main'
+}
+
+// Для сборки исполняемого JAR файла
+bootJar {
+    manifest {
+        attributes 'Main-Class': 'org.example.Main'
+    }
+}
+
+// Чтобы консоль работала при запуске через Gradle
+bootRun {
+    standardInput = System.in
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
